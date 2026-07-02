@@ -91,3 +91,36 @@ Notion: rellenar `CANT. PACK` en INVENTARIO (mientras tanto se usan los costes
 validados de la calculadora original), revisar cantidades de **BBQ Ahumada**
 (~237 g/L), y `Precio Burger` vacío (el food cost se calcula contra **PVP Salsero**).
 En cuanto completes esos datos y vuelvas a sincronizar, se actualiza solo.
+
+## 🖥️ Instalar como app en Windows (icono PWA)
+
+La web se puede **instalar como aplicación** en los PC del local (en Edge/Chrome:
+menú → *Aplicaciones → Instalar este sitio como una aplicación*). El acceso
+directo del escritorio / barra de tareas toma su icono del `manifest.webmanifest`,
+para **distinguir cada calculadora de un vistazo**.
+
+**Diseño — Design System de Paletos** (badge de sello): color de marca a sangre
++ sombra *stamp* de tinta + panel de papel `#F6F1E7` con borde de tinta + glifo
+de producto en tinta.
+
+- **Salsas** → dorado `#D9A800`, glifo **biberón**.
+- Gemelas: **Postres** → rosa `#C2487E` (porción de tarta) · **Tareas** → rojo `#D7261E` (check).
+
+### Archivos
+| Archivo | Uso |
+|---|---|
+| `assets/icons/icon-512.png`, `icon-192.png` | iconos PWA (`purpose: any`) |
+| `assets/icons/icon-maskable-512.png` | icono adaptativo (`maskable`, con zona segura) |
+| `assets/icons/apple-touch-icon.png` (180) | iOS / Safari |
+| `assets/icons/favicon-32.png` · `favicon.ico` (16/32/48) | pestaña del navegador |
+| `assets/icons/icon.svg` | favicon escalable |
+| `manifest.webmanifest` | nombre, colores de marca y lista de iconos |
+
+Las etiquetas `<link>` de iconos y `<meta name="theme-color">` (dorado) están en
+el `<head>` de `index.html`.
+
+### Regenerar los iconos
+`python3 tools/gen-icons.py` (requiere **Pillow**). Un único archivo de geometría
+vectorial genera todos los PNG, el `.ico` y el SVG de **las tres apps** (salsas,
+postres, tareas); edita glifos/colores allí y vuelve a ejecutarlo. Luego copia
+`build/<app>/` sobre `assets/icons/` (y `favicon.ico` a la raíz).
